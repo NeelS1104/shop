@@ -9,7 +9,10 @@
     "lint": "next lint"
   },
   "dependencies": {
+<<<<<<< HEAD
     "browserslist": "^4.24.4",
+=======
+>>>>>>> 797c94d9bb5fea1c25ce2a1af3c2d85b71b1df47
     "lucide-react": "^0.487.0",
     "mongodb": "^6.15.0",
     "mongoose": "^8.13.2",
@@ -18,10 +21,21 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+<<<<<<< HEAD
+=======
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "22.14.1",
+    "@types/react": "19.1.1",
+>>>>>>> 797c94d9bb5fea1c25ce2a1af3c2d85b71b1df47
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.3.0",
     "postcss": "^8.5.3",
+<<<<<<< HEAD
     "tailwindcss": "^3.4.17"
+=======
+    "tailwindcss": "^4.1.3"
+>>>>>>> 797c94d9bb5fea1c25ce2a1af3c2d85b71b1df47
   }
 }
