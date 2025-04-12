@@ -3,7 +3,12 @@
 import Image from 'next/image';
 import { Search, User } from 'lucide-react';
 
-const categories = ['Sweatpants', 'Hoodies', 'Shoes'];
+const categories = ['Crewnecks',
+  'Hoodies',
+  'Shirts',
+  'Shoes',
+  'Shorts',
+  'Sweatpants'];
 
 const trendingProducts = [
   {
@@ -27,6 +32,13 @@ const trendingProducts = [
     rating: 4.7,
     image: '/temp_photos/ultraboost_1.jpg',
   },
+  {
+    id: 4,
+    name: 'Product 4',
+    price: '$69',
+    rating: 3.5,
+    image: '/temp_photos/ultraboost_1.jpg',
+  },
 ];
 
 export default function HomePage() {
@@ -35,10 +47,20 @@ export default function HomePage() {
       {/* Navigation */}
       <nav className="w-full border-b bg-white sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">StyleScore</h1>
+          <div className="flex items-center gap-2">
+            <Image
+            src="/temp_photos/icon.png" // change this if your logo filename is different
+            alt="StyleScore Logo"
+            width={40}
+            height={40}
+            className="object-contain"
+            />
+            <h1 className="text-xl font-bold">StyleScore</h1>
+            </div>
           <div className="hidden md:flex gap-6 text-sm text-neutral-700">
             <a href="#" className="hover:text-black">Home</a>
             <a href="#" className="hover:text-black">Categories</a>
+            <a href="#" className="hover:text-black">Trending</a>
             <a href="#" className="hover:text-black">About</a>
           </div>
           <div className="flex items-center gap-4">
@@ -67,7 +89,7 @@ export default function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="max-w-5xl mx-auto px-4 mb-12">
+      <section className="max-w-7xl mx-auto px-4 mb-12">
         <h3 className="text-xl font-semibold mb-4">Categories</h3>
         <div className="flex gap-4 flex-wrap">
           {categories.map((cat) => (
@@ -110,7 +132,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="text-center text-sm text-gray-400 mt-20 py-6">
-        © {new Date().getFullYear()} StyleScore. Built with love and data.
+        © {new Date().getFullYear()} StyleScore. Built On Data And The Aura Of Larry Herman.
       </footer>
     </main>
   );
