@@ -11,21 +11,21 @@ const trendingProducts = [
     name: 'Nike Tech Fleece',
     price: '$120',
     rating: 4.8,
-    image: '/nike.jpg',
+    image: '/temp_photos/nike_tech_fleece.jpg',
   },
   {
     id: 2,
-    name: 'Scuba Hoodie',
+    name: 'Scuba Oversized Half-Zip Hoodie',
     price: '$118',
     rating: 4.9,
-    image: '/hoodie.jpg',
+    image: '/temp_photos/scuba_oversized.jpg',
   },
   {
     id: 3,
-    name: 'Ultraboost 22',
+    name: 'Ultraboost 1.0 Shoes',
     price: '$180',
     rating: 4.7,
-    image: '/ultraboost.jpg',
+    image: '/temp_photos/ultraboost_1.jpg',
   },
 ];
 
@@ -90,13 +90,14 @@ export default function HomePage() {
               key={product.id}
               className="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden"
             >
-              <Image
-                src={product.image}
-                alt={product.name}
-                width={400}
-                height={250}
-                className="w-full h-56 object-cover"
-              />
+              <div className="w-full h-64 relative">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-contain rounded-t-2xl bg-white"
+                />
+              </div>
               <div className="p-4">
                 <h4 className="text-md font-semibold mb-1">{product.name}</h4>
                 <p className="text-sm text-gray-500 mb-1">{product.price}</p>
