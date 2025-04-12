@@ -3,6 +3,8 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.by import By
 from pymongo import MongoClient
+import time
+
 
 def getText(x):
     return x.text
@@ -52,7 +54,7 @@ db = client["shoppingApp"]
 collection = db["products"]
 
 options = Options()
-options.add_argument("--headless=new")
+options.add_argument("--headless")
 url = "https://www.newbalance.com/new-balance-shoes-clothing-and-accessories/clothing/"
 driver = webdriver.Chrome(options=Options())
 product_driver = webdriver.Chrome(options=options)
@@ -61,6 +63,7 @@ product_driver = webdriver.Chrome(options=options)
 
 try:
     driver.get(url)
+    time.sleep(5)
     name_list = driver.find_elements(By.CSS_SELECTOR, ".link.font-weight-bold.pname.text-underline.no-underline-lg")
     # price_list = driver.find_elements(By.CLASS_NAME, "product-card__price")
     # category_list = driver.find_elements(By.CLASS_NAME, "product-card__subtitle")
@@ -69,6 +72,7 @@ try:
     i = 0
     for e in name_list:
         # product_driver.get(product_list[i].get_attribute("href"))
+        
         # size_list = product_driver.find_elements(By.CSS_SELECTOR, ".u-full-width.u-full-height.d-sm-flx.flx-jc-sm-c.flx-ai-sm-c")
         product = {
             "Name": name_list[i].text 
