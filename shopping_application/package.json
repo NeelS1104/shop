@@ -9,29 +9,18 @@
     "lint": "next lint"
   },
   "dependencies": {
-<<<<<<< HEAD
     "lucide-react": "^0.487.0",
-=======
     "mongodb": "^6.15.0",
     "mongoose": "^8.13.2",
->>>>>>> 338b72b08f95202e65859f13ac5f8b543d3ed501
     "next": "15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
-<<<<<<< HEAD
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.3.0",
     "postcss": "^8.5.3",
     "tailwindcss": "^4.1.3"
-=======
-    "eslint": "^9",
-    "eslint-config-next": "15.3.0",
-    "tailwindcss": "^4"
->>>>>>> 338b72b08f95202e65859f13ac5f8b543d3ed501
   }
 }
