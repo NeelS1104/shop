@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Search, User } from 'lucide-react';
+import { useRouter } from 'next/navigation'; // ✅ NEW
 
 const categories = ['Crewnecks', 'Hoodies', 'Shirts', 'Shoes', 'Shorts', 'Sweatpants'];
 
@@ -14,6 +15,7 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const limit = 8;
+  const router = useRouter(); // ✅ NEW
 
   const fetchProducts = async () => {
     setLoading(true);
@@ -36,7 +38,7 @@ export default function HomePage() {
   }, [currentPage, selectedCategory]);
 
   const handleSearch = () => {
-    setCurrentPage(1); // reset to page 1
+    setCurrentPage(1);
     fetchProducts();
   };
 
@@ -135,7 +137,8 @@ export default function HomePage() {
               {products.map((product) => (
                 <div
                   key={product.id}
-                  className="bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden"
+                  onClick={() => router.push(`/products/${product.id}`)} // ✅ NEW CLICK HANDLER
+                  className="cursor-pointer bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden"
                 >
                   <div className="w-full h-64 relative">
                     <Image
