@@ -122,7 +122,7 @@ try:
         }
         print("Product", i+1, product["Name"])
         # Uncomment the following line to insert each product into MongoDB
-        collection.insert_one(product)
+        # collection.insert_one(product)
         
 finally:
     main_driver.quit()
