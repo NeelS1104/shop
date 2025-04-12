@@ -47,83 +47,55 @@ collection = db["products"]
 # Set up Chrome options
 options = Options()
 options.add_argument("--headless=new")
-url = "https://www.nike.com/w/clothing-6ymx6"
+url = "https://www.adidas.com/us/best_sellers-clothing"
 
 # Create two drivers: one for the main product listing and one for individual product pages
-main_driver = webdriver.Chrome(options=Options())
+driver = webdriver.Chrome(options=options)
 product_driver = webdriver.Chrome(options=options)
 
 try:
-    # Navigate to the main page
-    main_driver.get(url)
-    time.sleep(3)  # initial pause to allow the page to load
+    # # Navigate to the main page
+    driver.get(url)
+    time.sleep(5)  # initial pause to allow the page to load
 
-    SCROLL_PAUSE_TIME = 1
-    num_scrolls = 300  # Increase this number if needed
+    # SCROLL_PAUSE_TIME = 1
+    # num_scrolls = 300  # Increase this number if needed
 
-    for i in range(num_scrolls):
-        # Scroll down by 1000 pixels on each iteration
-        main_driver.execute_script("window.scrollBy(0, 1000);")
-        time.sleep(SCROLL_PAUSE_TIME)
+    # for i in range(num_scrolls):
+    #     # Scroll down by 1000 pixels on each iteration
+    #     main_driver.execute_script("window.scrollBy(0, 1000);")
+    #     time.sleep(SCROLL_PAUSE_TIME)
 
 
     # After scrolling and/or clicking load more, requery for product elements
-    name_list = main_driver.find_elements(By.CLASS_NAME, "product-card__title")
-    price_list = main_driver.find_elements(By.CLASS_NAME, "product-card__price")
-    category_list = main_driver.find_elements(By.CLASS_NAME, "product-card__subtitle")
-    image_list = main_driver.find_elements(By.CLASS_NAME, "product-card__hero-image")
-    product_list = main_driver.find_elements(By.CLASS_NAME, "product-card__link-overlay")
-
-    print("Total products found:", len(product_list))
+    name_list = driver.find_elements(By.CLASS_NAME, "product-card-description_name__xHvJ2")
+    price_list = driver.find_elements(By.CLASS_NAME, "product-card-description_info__z_CcT")
+    category_list = driver.find_elements(By.CLASS_NAME, "product-card-description_info__z_CcT")
+    # image_list = main_driver.find_elements(By.CLASS_NAME, "product-card__hero-image")
+    # product_list = main_driver.find_elements(By.CLASS_NAME, "product-card__link-overlay")
+    print("Total products found:", len(name_list))
 
     # Iterate through all products found on the main page
-    for i, prod_elem in enumerate(product_list):
-        product_url = prod_elem.get_attribute("href")
-        product_driver.get(product_url)
-        wait = WebDriverWait(product_driver, 20)
-
-        # Get available sizes
-        size_list = product_driver.find_elements(
-            By.CSS_SELECTOR, 
-            ".u-full-width.u-full-height.d-sm-flx.flx-jc-sm-c.flx-ai-sm-c"
-        )
-        sizes = [element.text for element in size_list]
-
-        # Extract additional product details
-        score_elem = wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, "[data-testid='reviews-title-rating']")
-        ))
-        score = score_elem.get_attribute("title").split()[0]
-
-        review_elem = wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, "[data-testid='reviews-title']")
-        ))
-        reviews_text = review_elem.text
-        reviews = reviews_text[9:][:-1]  
-
-        color_elem = wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, "[data-testid='product-description-color-description']")
-        ))
-        color = color_elem.text[7:]  
+    for i, prod_elem in enumerate(name_list):
 
         # Create product dictionary
         product = {
             "Name": name_list[i].text, 
-            "Price": price_list[i].text, 
-            "Category": refine_category(category_list[i].text),
+            "Price": price_list[i].text,
+            "Category": refine_category(name_list[i].text),
             "Gender": process_category(category_list[i].text),
-            "Brand URL": "https://www.nike.com",
-            "Product URL": product_url,
-            "Image URL": image_list[i].get_attribute("src"),
-            "Sizes": sizes,
-            "Score": score,
-            "Reviews": reviews,
-            "Color": color
+            # "Brand URL": "https://www.nike.com",
+            # "Product URL": product_url,
+            # "Image URL": image_list[i].get_attribute("src"),
+            # "Sizes": sizes,
+            # "Score": score,
+            # "Reviews": reviews,
+            # "Color": color
         }
-        print("Product", i+1, product["Name"])
+        print(product)
         # Uncomment the following line to insert each product into MongoDB
-        collection.insert_one(product)
+        # collection.insert_one(product)
         
 finally:
-    main_driver.quit()
+    driver.quit()
     product_driver.quit()
