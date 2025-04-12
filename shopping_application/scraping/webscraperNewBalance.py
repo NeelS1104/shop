@@ -69,7 +69,6 @@ try:
     i = 0
     for e in name_list:
         # product_driver.get(product_list[i].get_attribute("href"))
-        wait = WebDriverWait(driver, 20)
         # size_list = product_driver.find_elements(By.CSS_SELECTOR, ".u-full-width.u-full-height.d-sm-flx.flx-jc-sm-c.flx-ai-sm-c")
         product = {
             "Name": name_list[i].text 
