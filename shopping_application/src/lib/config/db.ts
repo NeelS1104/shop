@@ -1,4 +1,4 @@
-import { MongoClient } from 'mongodb';
+import { MongoClient, MongoGCPError } from 'mongodb';
 
 const uri = process.env.MONGODB_URI;
 const options = {};
@@ -8,6 +8,10 @@ let clientPromise;
 
 if (!process.env.MONGODB_URI) {
   throw new Error('Please add your Mongo URI to .env.local');
+}
+
+declare global {
+    var _mongoClientPromise: Promise<MongoClient>;
 }
 
 if (process.env.NODE_ENV === 'development') {
