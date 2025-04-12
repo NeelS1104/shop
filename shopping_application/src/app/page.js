@@ -12,26 +12,33 @@ export default function HomePage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const limit = 8;
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      setLoading(true);
-      try {
-        const categoryParam = selectedCategory ? `&category=${encodeURIComponent(selectedCategory)}` : '';
-        const res = await fetch(`/api/products?page=${currentPage}&limit=${limit}${categoryParam}`);
-        const data = await res.json();
-        setProducts(data.results);
-        setTotalPages(Math.ceil(data.total / limit));
-      } catch (err) {
-        console.error('Failed to load products', err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const fetchProducts = async () => {
+    setLoading(true);
+    try {
+      const categoryParam = selectedCategory ? `&category=${encodeURIComponent(selectedCategory)}` : '';
+      const searchParam = searchQuery ? `&q=${encodeURIComponent(searchQuery)}` : '';
+      const res = await fetch(`/api/products?page=${currentPage}&limit=${limit}${categoryParam}${searchParam}`);
+      const data = await res.json();
+      setProducts(data.results);
+      setTotalPages(Math.ceil(data.total / limit));
+    } catch (err) {
+      console.error('Failed to load products', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  useEffect(() => {
     fetchProducts();
   }, [currentPage, selectedCategory]);
+
+  const handleSearch = () => {
+    setCurrentPage(1); // reset to page 1
+    fetchProducts();
+  };
 
   const handlePrevPage = () => {
     if (currentPage > 1) setCurrentPage(currentPage - 1);
@@ -81,9 +88,16 @@ export default function HomePage() {
           <input
             type="text"
             placeholder="Search for products..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full border rounded-xl py-3 px-4 pr-12 focus:outline-none focus:ring-2 focus:ring-black"
           />
-          <Search className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400" />
+          <button
+            onClick={handleSearch}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-black"
+          >
+            <Search className="w-5 h-5" />
+          </button>
         </div>
       </section>
 
@@ -96,7 +110,7 @@ export default function HomePage() {
               key={cat}
               onClick={() => {
                 setSelectedCategory(cat);
-                setCurrentPage(1); // reset pagination
+                setCurrentPage(1);
               }}
               className={`flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-xl transition ${
                 selectedCategory === cat
